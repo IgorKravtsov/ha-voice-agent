@@ -1,0 +1,54 @@
+{
+  "config": {
+    "step": {
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "The ChatGPT sign-in has expired. Sign in again with the same account."
+      }
+    },
+    "progress": {
+      "wait_for_login": "Open {url}, sign in with your ChatGPT account and enter the code **{code}**. The code is valid for 15 minutes. This dialog continues by itself once you approve it."
+    },
+    "abort": {
+      "already_configured": "This ChatGPT account is already added.",
+      "cannot_connect": "Cannot reach auth.openai.com.",
+      "login_failed": "Sign-in failed or timed out. Try again.",
+      "reauth_successful": "Signed in again.",
+      "wrong_account": "Sign in with the same ChatGPT account as before."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Voice Agent",
+        "data": {
+          "model": "Model",
+          "reasoning_effort": "Reasoning effort",
+          "prompt": "Instructions",
+          "router": "Fast router (no LLM for known commands)",
+          "router_threshold": "Router: minimum similarity",
+          "router_margin": "Router: minimum gap to the next command",
+          "single_pass": "One LLM request when the model already said what it does",
+          "live_state": "Send current device states with the prompt",
+          "max_history": "Conversation turns to remember"
+        },
+        "data_description": {
+          "model": "Any model your subscription offers, e.g. gpt-6-luna.",
+          "reasoning_effort": "Lower is faster.",
+          "router_threshold": "Higher means fewer local actions and more LLM calls.",
+          "single_pass": "Saves the second round trip after tool calls.",
+          "live_state": "Saves a GetLiveContext round trip; makes the prompt longer."
+        }
+      }
+    }
+  },
+  "selector": {
+    "reasoning_effort": {
+      "options": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "config": {
+    "step": {
+      "reauth_confirm": {
+        "title": "Войти снова",
+        "description": "Вход в ChatGPT истёк. Войдите снова тем же аккаунтом."
+      }
+    },
+    "progress": {
+      "wait_for_login": "Откройте {url}, войдите в аккаунт ChatGPT и введите код **{code}**. Код действует 15 минут. После подтверждения окно продолжит само."
+    },
+    "abort": {
+      "already_configured": "Этот аккаунт ChatGPT уже добавлен.",
+      "cannot_connect": "Нет связи с auth.openai.com.",
+      "login_failed": "Вход не удался или истекло время. Попробуйте ещё раз.",
+      "reauth_successful": "Вход выполнен.",
+      "wrong_account": "Войдите тем же аккаунтом ChatGPT, что и раньше."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Voice Agent",
+        "data": {
+          "model": "Модель",
+          "reasoning_effort": "Глубина рассуждений",
+          "prompt": "Инструкции",
+          "router": "Быстрый роутер (известные команды без LLM)",
+          "router_threshold": "Роутер: минимальное сходство",
+          "router_margin": "Роутер: минимальный отрыв от следующей команды",
+          "single_pass": "Один запрос к LLM, если модель уже сказала, что делает",
+          "live_state": "Передавать текущие состояния устройств",
+          "max_history": "Сколько реплик помнить"
+        },
+        "data_description": {
+          "model": "Любая модель из подписки, например gpt-6-luna.",
+          "reasoning_effort": "Чем ниже, тем быстрее.",
+          "router_threshold": "Выше — меньше локальных действий, больше запросов к LLM.",
+          "single_pass": "Экономит второй запрос после вызова инструментов.",
+          "live_state": "Экономит запрос GetLiveContext, но удлиняет промпт."
+        }
+      }
+    }
+  },
+  "selector": {
+    "reasoning_effort": {
+      "options": {
+        "low": "Низкая",
+        "medium": "Средняя",
+        "high": "Высокая"
+      }
+    }
+  }
+}

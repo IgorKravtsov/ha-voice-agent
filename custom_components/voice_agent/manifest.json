@@ -1,0 +1,14 @@
+{
+  "domain": "voice_agent",
+  "name": "Voice Agent",
+  "after_dependencies": ["assist_pipeline", "intent"],
+  "codeowners": ["@IgorKravtsov"],
+  "config_flow": true,
+  "dependencies": ["conversation"],
+  "documentation": "https://github.com/IgorKravtsov/ha-voice-agent",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/IgorKravtsov/ha-voice-agent/issues",
+  "requirements": ["openai>=2.0.0"],
+  "version": "0.1.0"
+}
